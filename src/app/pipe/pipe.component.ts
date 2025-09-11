@@ -1,11 +1,22 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { PersianDatePipe } from "./persian-date.pipe";
+import { DatePipe } from '@angular/common';
 
 @Component({
+    standalone: true,
+    imports: [PersianDatePipe, DatePipe],
     selector: 'app-pipe',
-    templateUrl: 'pipe.component.html'
+    template: `
+<p>{{ currentDateTime }}</p>
+<p>{{ currentDateTime | date }}</p>
+<p>{{ currentDateTime | date:'hh:mm:ss' }}</p>
+<p>{{ currentDateTime | date:'hh:mm:ss':'UTC' }}</p>
+<p>{{ currentDateTime | persianDate }}</p>
+<p>{{ currentDateTime | persianDate:false }}</p>
+    `
 })
 
-export class PipeComponent implements OnInit, OnDestroy {
+export class PipeComponent implements OnInit {
     currentDateTime?: Date;
     interval: any;
 

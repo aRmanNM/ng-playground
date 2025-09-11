@@ -1,10 +1,45 @@
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ReportService } from './providers/report.service';
 import { ReportItem } from './interfaces/report-item';
+import { CommonModule } from '@angular/common';
 
 @Component({
+  standalone: true,
+  imports: [CommonModule],
+  providers: [ReportService],
   selector: 'app-sse',
-  templateUrl: 'sse.component.html',
+  template: `
+  <p>sample: get report items as each iteration is calculated and received from backend</p>
+
+@if(!isWorking) {
+  <button id="start" (click)="getReports()">Start</button>
+}
+
+@if(isWorking) {
+  <button id="stop" (click)="stop()">Stop</button>
+}
+
+@if(report.length > 0) {
+  <table id="table">
+  <tr>
+    <th>Id</th>
+    <th>From</th>
+    <th>To</th>
+    <th>AverageScore</th>
+    <th>SuccessPercentage</th>
+  </tr>
+  @for (reportItem of report; track reportItem.id) {
+    <tr>
+      <td>{{ reportItem.id }}</td>
+      <td>{{ reportItem.from }}</td>
+      <td>{{ reportItem.to }}</td>
+      <td>{{ reportItem.averageScore }}</td>
+      <td>{{ reportItem.successPercentage }}</td>
+  </tr>
+  }
+</table>
+}
+  `,
   styles: [
     `
       table {
@@ -17,14 +52,15 @@ import { ReportItem } from './interfaces/report-item';
     `,
   ],
 })
-export class SSEComponent implements OnInit, OnDestroy {
-  report: any[] = [];
+
+export class SSEComponent implements OnInit {
+  report: ReportItem[] = [];
   isWorking: boolean = false;
 
   constructor(
     private reportService: ReportService,
     private changeDetection: ChangeDetectorRef
-  ) {}
+  ) { }
 
   ngOnDestroy(): void {
     this.stop();
@@ -37,7 +73,7 @@ export class SSEComponent implements OnInit, OnDestroy {
         this.stop();
         this.changeDetection.detectChanges();
       } else {
-        this.report.push(res);
+        this.report.push(res as ReportItem);
         this.changeDetection.detectChanges();
       }
     }); // TODO: handle errors

@@ -1,12 +1,35 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule } from '@angular/forms';
 import { AuthService } from './providers/auth.service';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 
 @Component({
+  standalone: true,
+  imports: [FormsModule],
+  providers: [AuthService],
   selector: 'app-login',
-  templateUrl: 'login.component.html',
+  template: `
+  <p style="color: red;">{{ error }}</p>
+<form formGroup="loginForm" (submit)="login()">
+  <div>
+    <label for="username">username: </label>
+    <input (change)="clearError()" autocomplete="off" formControlName="username" maxlength="40" />
+  </div>
+
+  <div>
+    <label for="password">password: </label>
+    <input (change)="clearError()" type="password" formControlName="password" maxlength="40" />
+  </div>
+
+  <button [disabled]="!loginForm.valid" type="submit">login</button>
+</form>
+
+<br />
+<p><b>user: </b>guest</p>
+<p><b>pass: </b> guest</p>
+  `
 })
+
 export class LoginComponent implements OnInit {
   error: any;
   loginForm = new FormGroup({
@@ -16,11 +39,10 @@ export class LoginComponent implements OnInit {
 
   constructor(
     private authService: AuthService,
-    private activatedRoute: ActivatedRoute,
     private router: Router
-  ) {}
+  ) { }
 
-  ngOnInit() {}
+  ngOnInit() { }
 
   login(): any {
     this.error = '';

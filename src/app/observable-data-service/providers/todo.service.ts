@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Todo } from '../interfaces/todo';
 import { Observable, of } from 'rxjs';
-import { ODSModule } from '../ods.module';
 
 @Injectable()
 export class TodoService {

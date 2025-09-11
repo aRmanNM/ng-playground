@@ -1,15 +1,47 @@
 import { Component, OnInit } from '@angular/core';
 import { AsyncValidatorFn, FormControl, FormGroup } from '@angular/forms';
-import { of } from 'rxjs';
-import { ValidatorService } from './validator.service';
+import { ValidatorService } from './providers/validator.service';
+import { firstValueFrom, of } from 'rxjs';
 
 @Component({
+    standalone: true,
+    imports: [],
+    providers: [ValidatorService],
     selector: 'app-validator',
-    templateUrl: 'validator.component.html'
+    template: `
+    <form formGroup="form">
+    <label>
+        name: <input formControlName="name" />
+    </label>
+
+    <div style="color: red;">
+        @if(form.get('name')?.errors?.['isRequired'])     {
+            <p>این فیلد اجباری است</p>
+        }
+        @if(form.get('name')?.errors?.['minLength']) {
+            <p>حداقل طول رشته {{ form.get('name')?.errors?.["minLength"] }} است</p>
+        }
+        @if(form.get('name')?.errors?.['maxLength']) {
+            <p>حداکثر طول رشته {{ form.get('name')?.errors?.["maxLength"] }} است</p>
+        }
+        @if(form.get('name')?.errors?.['exists']) {
+            <p>این نام قابل انتخاب نیست</p>
+        }
+        @if(form.get('name')?.errors?.['invalid']) {
+            <p>فرمت اشتباه است - تنها ازحروف استفاده کنید</p>
+        }
+    </div>
+
+    <!-- <div>{{ form.get('name')?.errors | json }}</div> -->
+</form>
+
+<br>
+
+<p>reserved names: "arman", "ehsan", "saeed", "ali"</p>
+    `
 })
 
 export class ValidatorComponent implements OnInit {
-
     form = new FormGroup({
         name: new FormControl('', {
             asyncValidators: [this.nameValidator()],
@@ -35,7 +67,7 @@ export class ValidatorComponent implements OnInit {
                 errs.maxLength = 7;
 
             if (control.value.length >= 3) {
-                let exists = await this.validatorService.checkNameExists(control.value).toPromise();
+                let exists = await firstValueFrom(this.validatorService.checkNameExists(control.value));
                 if (exists == true)
                     errs.exists = "true";
             }
@@ -46,7 +78,7 @@ export class ValidatorComponent implements OnInit {
 
             control.setErrors(errs);
 
-            return of(control.errors).toPromise();
+            return of(control.errors)
         };
     }
 }
