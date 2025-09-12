@@ -1,16 +1,16 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, FormsModule } from '@angular/forms';
+import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AuthService } from './providers/auth.service';
 import { Router } from '@angular/router';
 
 @Component({
   standalone: true,
-  imports: [FormsModule],
+  imports: [ReactiveFormsModule],
   providers: [AuthService],
   selector: 'app-login',
   template: `
   <p style="color: red;">{{ error }}</p>
-<form formGroup="loginForm" (submit)="login()">
+<form [formGroup]="loginForm" (submit)="login()">
   <div>
     <label for="username">username: </label>
     <input (change)="clearError()" autocomplete="off" formControlName="username" maxlength="40" />

@@ -1,4 +1,4 @@
-import { AsyncPipe } from '@angular/common';
+import { AsyncPipe, CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
@@ -6,7 +6,7 @@ import { decrement, increment, reset } from './actions/counter.actions';
 
 @Component({
   standalone: true,
-  imports: [AsyncPipe],
+  imports: [AsyncPipe, CommonModule],
   selector: 'app-counter',
   template: `
   <button (click)="increment()">Increment</button>
@@ -20,7 +20,7 @@ export class CounterComponent implements OnInit {
   count$: Observable<number>;
 
   constructor(private store: Store<{ count: number }>) {
-    this.count$ = store.select('count');
+    this.count$ = store.select(s => s.count);
   }
 
   ngOnInit() { }

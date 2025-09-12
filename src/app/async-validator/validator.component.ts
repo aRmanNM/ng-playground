@@ -1,15 +1,16 @@
 import { Component, OnInit } from '@angular/core';
-import { AsyncValidatorFn, FormControl, FormGroup } from '@angular/forms';
+import { AsyncValidatorFn, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { ValidatorService } from './providers/validator.service';
 import { firstValueFrom, of } from 'rxjs';
+import { JsonPipe } from '@angular/common';
 
 @Component({
     standalone: true,
-    imports: [],
+    imports: [JsonPipe, ReactiveFormsModule],
     providers: [ValidatorService],
     selector: 'app-validator',
     template: `
-    <form formGroup="form">
+    <form [formGroup]="form">
     <label>
         name: <input formControlName="name" />
     </label>
@@ -32,12 +33,12 @@ import { firstValueFrom, of } from 'rxjs';
         }
     </div>
 
-    <!-- <div>{{ form.get('name')?.errors | json }}</div> -->
-</form>
+    <div>{{ form.get('name')?.errors | json }}</div>
+    </form>
 
-<br>
+    <br>
 
-<p>reserved names: "arman", "ehsan", "saeed", "ali"</p>
+    <p>reserved names: "arman", "ehsan", "saeed", "ali"</p>
     `
 })
 
@@ -78,7 +79,7 @@ export class ValidatorComponent implements OnInit {
 
             control.setErrors(errs);
 
-            return of(control.errors)
+            return control.errors;
         };
     }
 }

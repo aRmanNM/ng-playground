@@ -32,8 +32,3 @@ export class ProtectedComponent implements OnInit {
     });
   }
 }
-
-export const routes: Routes = [
-  { path: '', component: ProtectedComponent, canActivate: [PasswordGuard] },
-  { path: 'login', component: LoginComponent },
-];

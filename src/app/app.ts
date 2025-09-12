@@ -6,8 +6,8 @@ import { RouterLink, RouterOutlet } from '@angular/router';
   imports: [RouterOutlet, RouterLink],
   template: `
     <div id="header-bar">
-      <button routerLink="/ngrxstore">ngrx-store</button>
-      <button routerLink="/observable-data-service">observable-data-service</button>
+      <a routerLink="/ngrxstore"><button>ngrx-store</button></a>
+      <a routerLink="/observable-data-service"><button>observable-data-service</button></a>
       <a routerLink="/ssr"><button>ssr</button></a>
       <a routerLink="/sse"><button>server-side events</button></a>
       <a routerLink="/protected"><button>route-guard + authentication</button></a>

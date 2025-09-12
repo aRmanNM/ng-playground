@@ -1,59 +1,54 @@
-# Playground
+## My Angular Playground
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.1.
+here i test angular codes and keep them for future purposes :)
 
-## Development server
+quick nav:
 
-To start a local development server, run:
+- [ngrx-store](playground/src/app/ngrx-store/)
+- [observable-data-service](playground/src/app/observable-data-service/)
+- [server-sent-events](playground/src/app/server-sent-events/)
+- [route-guard](playground/src/app/route-guard/)
+- [pipe](playground/src/app/pipe/)
+- [validator](playground/src/app/async-validator/)
+- [authentication](playground/src/app/route-guard/)
+
+doc links:
+
+- https://blog.angular-university.io/how-to-build-angular2-apps-using-rxjs-observable-data-services-pitfalls-to-avoid
+- https://richbray.medium.com/a-beginners-guide-to-ngrx-store-bc2184d6d7f0
+- https://malcoded.com/posts/server-rendering-pitfalls
+- https://angular.io/guide/universal
+- https://medium.com/@andrewkoliaka/implementing-server-sent-events-in-angular-a5e40617cb78
+- https://medium.com/@ignatovich.dm/async-validators-in-angular-why-they-matter-best-practices-and-example-implementation-fdee42005674
+- https://angular.dev/update-guide?v=14.0-20.0&l=3
+
+todo:
+
+- [x] ngrx-store
+- [x] route guard
+- [x] observable data service
+- [x] ssr with angular universal
+- [x] server-sent events
+- [x] custom pipe
+- [x] async validator
+- [ ] push notification
+- [ ] pwa
+- [ ] websocket
+- [ ] theming using ui library
+- [ ] dark/light mode
+- [ ] localization
+- [ ] maps
+- [x] authentication
+- [x] migrate to v20
+    - [x] upgrade core packages (using angular documentation)
+    - [x] rewrite modules as standalone components
+    - [x] setup ssr and configure routes
+    - [x] use new signal feature (removed zone.js support)
+    - [x] update dockerfile
+
+
+how to run:
 
 ```bash
 ng serve
 ```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

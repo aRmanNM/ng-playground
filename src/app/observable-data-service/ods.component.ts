@@ -11,7 +11,7 @@ import { TodoService } from './providers/todo.service';
   selector: 'app-ods',
   template: `
   <div>
-  <input type="text" ngModel="newTodoDesc" />
+  <input type="text" [(ngModel)]="newTodoDesc" />
   <button (click)="addTodo()">add</button>
 </div>
 @for(todo of todos; track todo.id) {

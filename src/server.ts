@@ -8,11 +8,15 @@ import { join } from 'node:path';
 
 const jwt = require("jsonwebtoken");
 const express = require('express');
+const bodyParser = require('body-parser')
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
 const angularApp = new AngularNodeAppEngine();
+
+app.use(bodyParser.urlencoded({ extended: false }))
+app.use(bodyParser.json())
 
 /**
  * Example Express Rest API endpoints can be defined here.

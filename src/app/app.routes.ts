@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { SSRComponent } from './ssr/ssr.component';
+import { InitComponent } from './app.component';
 
 export const routes: Routes = [
     {
@@ -33,8 +34,12 @@ export const routes: Routes = [
     },
     {
         path: 'protected',
-        loadComponent: () =>
-            import('./route-guard/protected.component').then((c) => c.ProtectedComponent),
+        loadChildren: () =>
+            import('./route-guard/protected.routes').then((r) => r.routes),
+    },
+    {
+        path: '**',
+        component: InitComponent
     }
 ];
 
