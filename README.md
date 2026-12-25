@@ -11,6 +11,7 @@ quick nav:
 - [pipe](playground/src/app/pipe/)
 - [validator](playground/src/app/async-validator/)
 - [authentication](playground/src/app/route-guard/)
+- [signal-store](playground/src/app/signal-store/)
 
 doc links:
 
@@ -39,6 +40,7 @@ todo:
 - [ ] localization
 - [ ] maps
 - [x] authentication
+- [x] signal store
 - [x] migrate to v20
     - [x] upgrade core packages (using angular documentation)
     - [x] rewrite modules as standalone components
@@ -50,5 +52,5 @@ todo:
 how to run:
 
 ```bash
-ng serve
+npx ng serve
 ```

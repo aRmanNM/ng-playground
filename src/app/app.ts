@@ -13,6 +13,7 @@ import { RouterLink, RouterOutlet } from '@angular/router';
       <a routerLink="/protected"><button>route-guard + authentication</button></a>
       <a routerLink="/pipe"><button>pipe</button></a>
       <a routerLink="/validator"><button>validator</button></a>
+      <a routerLink="/signal-store"><button>signal-store</button></a>
     </div>
 
     <hr>

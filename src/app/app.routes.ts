@@ -38,6 +38,11 @@ export const routes: Routes = [
             import('./route-guard/protected.routes').then((r) => r.routes),
     },
     {
+        path: 'signal-store',
+        loadComponent: () =>
+            import('./signal-store/signal-store.component').then((c) => c.SignalStoreComponent),
+    },
+    {
         path: '**',
         component: InitComponent
     }
